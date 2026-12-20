@@ -1,0 +1,96 @@
+/* Study curriculum: layout, diagrams, recall cards, print notes */
+
+.study-shell{display:contents}
+.study-progress-label{display:flex;justify-content:space-between;gap:8px;margin:8px 0 4px;font-size:13px;color:var(--muted)}
+.study-mod{margin:14px 0 6px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+.study-toc button.nav{font-size:12.5px;line-height:1.35}
+.study-toc button.nav .done{color:var(--accent)}
+.lesson-kicker{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
+.lesson-kicker .muted{font-size:13px}
+.study-body h3{margin:1.4em 0 .45em;color:#d7f8ea}
+.study-body h4{margin:1.1em 0 .35em;color:#c5d7ea}
+.study-body p,.study-body li{max-width:78ch}
+.study-body ul,.study-body ol{padding-left:1.2em}
+.study-body li{margin:.25em 0}
+.lede{font-size:1.05rem;color:#d5e4f2}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0d1723;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto}
+.example,.pitfall,.recall,.worked{border-radius:10px;padding:14px 16px;margin:16px 0}
+.example,.worked{background:#0d1723;border:1px solid #2d4a3d}
+.example h4,.worked h4{margin-top:0;color:var(--accent)}
+.pitfall{background:#241910;border:1px solid #6a4a28}
+.pitfall h4{margin-top:0;color:#e5ae62}
+.recall{background:#101a28;border:1px solid var(--line)}
+.recall h3{margin-top:0}
+.qa-card{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#0d1723}
+.qa-card p{margin:.35em 0}
+.qa-card .answer{display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:#d7f8ea}
+.qa-card.open .answer{display:block}
+.qa-card .qa-actions{display:flex;gap:8px;flex-wrap:wrap}
+.diagram{margin:18px 0;padding:12px;background:#0d1723;border:1px solid var(--line);border-radius:12px;overflow:auto}
+.diagram svg{display:block;width:100%;height:auto;max-width:860px}
+.diagram figcaption{margin-top:8px;color:var(--muted);font-size:13px}
+.code-note{font-size:13px;color:var(--muted);margin-top:-6px}
+.annot{margin:8px 0 16px;padding-left:1.2em}
+.annot li{margin:.4em 0}
+.study-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.study-complete{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.study-home .mod-card{background:#0d1723;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.study-home .mod-card h3{margin:0 0 6px}
+.study-home .mod-card ol{margin:8px 0 0}
+.study-home .mod-card a{cursor:pointer}
+.print-hint{font-size:13px}
+table.study-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.study-table th,table.study-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.study-table th{background:#0d1723;color:var(--accent);font-weight:600}
+
+.d-bg{fill:#0d1723}
+.d-panel{fill:#162433;stroke:#3b5067;stroke-width:1.2}
+.d-accent{fill:#63e6b5}
+.d-accent-stroke{fill:none;stroke:#63e6b5;stroke-width:2}
+.d-warn{fill:#e5ae62}
+.d-warn-stroke{fill:none;stroke:#e5ae62;stroke-width:2}
+.d-muted{fill:#9cacc0}
+.d-text{fill:#e9f1fa;font:12px system-ui,sans-serif}
+.d-small{fill:#9cacc0;font:11px system-ui,sans-serif}
+.d-title{fill:#63e6b5;font:13px system-ui,sans-serif;font-weight:700}
+.d-line{stroke:#3b5067;stroke-width:1.2;fill:none}
+.d-hot{fill:#1d3b32;stroke:#63e6b5;stroke-width:1.2}
+.d-cold{fill:#2a2430;stroke:#e5ae62;stroke-width:1.2}
+.d-bar-mem{fill:#3d6d8c}
+.d-bar-comp{fill:#63e6b5}
+
+@media (max-width:760px){
+  .study-nav{flex-direction:column}
+}
+
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff!important;color:#111!important;font-size:11.5pt;line-height:1.45}
+  header,aside,#score,.tabs,.study-nav,.study-complete,.qa-actions,.print-hide,button,progress{display:none!important}
+  main{display:block;max-width:none;padding:0;margin:0}
+  article,.panel,.study-body{background:#fff!important;border:none!important;border-radius:0;padding:0;color:#111!important}
+  h1,h2,h3,h4,.tag,.study-mod,.study-body h3,.study-body h4,.example h4,.worked h4{color:#111!important}
+  a{color:#111;text-decoration:none}
+  small,.muted,.d-small,.code-note,.diagram figcaption,.print-hint{color:#333!important}
+  pre,.formula{background:#f4f4f4!important;color:#111!important;border:1px solid #bbb;white-space:pre-wrap;page-break-inside:avoid}
+  .example,.worked,.recall,.qa-card,.diagram,.pitfall{background:#fff!important;border:1px solid #bbb!important;color:#111!important;page-break-inside:avoid}
+  .pitfall h4{color:#111!important}
+  .qa-card .answer{display:block!important;color:#111!important;border-top:1px solid #bbb}
+  .diagram svg{max-width:100%}
+  .d-bg{fill:#fff}
+  .d-panel{fill:#f3f3f3;stroke:#444}
+  .d-accent,.d-title{fill:#0b5}
+  .d-text{fill:#111}
+  .d-small,.d-muted{fill:#333}
+  .d-hot{fill:#e7f7ef;stroke:#0a7}
+  .d-cold{fill:#fff4e5;stroke:#a65}
+  .d-line{stroke:#444}
+  .d-accent-stroke{stroke:#0a7}
+  .d-warn,.d-warn-stroke{fill:#a65;stroke:#a65}
+  table.study-table th,table.study-table td{border-color:#888;color:#111}
+  table.study-table th{background:#eee;color:#111}
+  h2,h3{page-break-after:avoid}
+  .study-print-all .print-lesson{page-break-before:always}
+  .study-print-all .print-lesson:first-child{page-break-before:avoid}
+  @page{margin:16mm 14mm}
+}
