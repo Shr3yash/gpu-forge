@@ -19,7 +19,7 @@ class Handler(SimpleHTTPRequestHandler):
  def do_POST(self):
   if self.path!='/api/progress': self.send_error(404); return
   try:
-   n=int(self.headers.get('Content-Length',0)); assert 0<n<100000
+   n=int(self.headers.get('Content-Length',0)); assert 0<n<500000
    data=json.loads(self.rfile.read(n)); assert isinstance(data,dict)
    with sqlite3.connect('progress.db') as db:
     db.execute('CREATE TABLE IF NOT EXISTS progress (id INTEGER PRIMARY KEY, state TEXT)'); db.execute('INSERT OR REPLACE INTO progress VALUES (1,?)',(json.dumps(data),))
